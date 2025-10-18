@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>荣诚门店管理 - 手机端</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1890ff">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏪</text></svg>">
+</head>
+<body>
+    <!-- 登录页面 -->
+    <div id="login-page" class="page active">
+        <div class="login-container">
+            <div class="logo">
+                <div class="logo-icon">🏪</div>
+                <h1>荣诚门店管理</h1>
+                <p>超级管理员登录</p>
+            </div>
+            
+            <form id="login-form" class="login-form">
+                <div class="input-group">
+                    <input type="email" id="email" placeholder="邮箱地址" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="密码" required>
+                    <button type="button" class="toggle-password">👁️</button>
+                </div>
+                <div class="remember-me">
+                    <input type="checkbox" id="remember">
+                    <label for="remember">记住登录状态</label>
+                </div>
+                <button type="submit" class="login-btn">登录</button>
+            </form>
+
+            <div class="login-footer">
+                <p>仅限超级管理员使用</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主应用页面 -->
+    <div id="app-page" class="page">
+        <!-- 顶部导航 -->
+        <header class="app-header">
+            <button class="menu-btn" id="menu-btn">☰</button>
+            <h1>管理面板</h1>
+            <button class="logout-btn" id="logout-btn">退出</button>
+        </header>
+
+        <!-- 侧边菜单 -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>导航菜单</h3>
+                <button class="close-sidebar" id="close-sidebar">×</button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                    <span>📊</span> 数据概览
+                </a>
+                <a href="#users" class="nav-item" data-page="users">
+                    <span>👥</span> 用户管理
+                </a>
+                <a href="#stores" class="nav-item" data-page="stores">
+                    <span>🏪</span> 门店数据
+                </a>
+                <a href="#activities" class="nav-item" data-page="activities">
+                    <span>🔄</span> 最近动态
+                </a>
+            </nav>
+        </div>
+
+        <!-- 遮罩层 -->
+        <div class="overlay" id="overlay"></div>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 仪表板页面 -->
+            <div id="dashboard" class="content-page active">
+                <div class="page-header">
+                    <h2>数据概览</h2>
+                    <button class="refresh-btn" id="refresh-dashboard">刷新</button>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🏪</div>
+                        <div class="stat-info">
+                            <h3 id="total-stores">0</h3>
+                            <p>总门店数</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <h3 id="total-users">0</h3>
+                            <p>总用户数</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-info">
+                            <h3 id="today-stores">0</h3>
+                            <p>今日新增</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔄</div>
+                        <div class="stat-info">
+                            <h3 id="active-stores">0</h3>
+                            <p>活跃门店</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-section">
+                    <div class="chart-card">
+                        <h3>平台分布</h3>
+                        <div id="platform-chart" class="chart-container"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>时间趋势</h3>
+                        <div id="trend-chart" class="chart-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 用户管理页面 -->
+            <div id="users" class="content-page">
+                <div class="page-header">
+                    <h2>用户管理</h2>
+                    <div class="header-actions">
+                        <button class="refresh-btn" id="refresh-users">刷新</button>
+                        <button class="add-btn" id="add-user">添加用户</button>
+                    </div>
+                </div>
+
+                <div class="users-list" id="users-list">
+                    <!-- 用户列表将通过JavaScript动态加载 -->
+                </div>
+            </div>
+
+            <!-- 门店数据页面 -->
+            <div id="stores" class="content-page">
+                <div class="page-header">
+                    <h2>门店数据</h2>
+                    <button class="refresh-btn" id="refresh-stores">刷新</button>
+                </div>
+
+                <div class="filters">
+                    <select id="platform-filter">
+                        <option value="all">所有平台</option>
+                        <option value="美团">美团</option>
+                        <option value="饿了么">饿了么</option>
+                        <option value="京东">京东</option>
+                        <option value="淘宝">淘宝</option>
+                        <option value="天猫">天猫</option>
+                        <option value="拼多多">拼多多</option>
+                        <option value="抖音电商">抖音电商</option>
+                        <option value="快手电商">快手电商</option>
+                        <option value="小红书">小红书</option>
+                    </select>
+                    <input type="text" id="store-search" placeholder="搜索门店名称...">
+                </div>
+
+                <div class="stores-list" id="stores-list">
+                    <!-- 门店列表将通过JavaScript动态加载 -->
+                </div>
+            </div>
+
+            <!-- 最近动态页面 -->
+            <div id="activities" class="content-page">
+                <div class="page-header">
+                    <h2>最近动态</h2>
+                    <button class="refresh-btn" id="refresh-activities">刷新</button>
+                </div>
+
+                <div class="activities-list" id="activities-list">
+                    <!-- 动态列表将通过JavaScript动态加载 -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 添加用户模态框 -->
+    <div id="user-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>添加用户</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="user-form" class="modal-form">
+                <div class="form-group">
+                    <label for="user-name">姓名 *</label>
+                    <input type="text" id="user-name" required minlength="2" maxlength="20">
+                </div>
+                <div class="form-group">
+                    <label for="user-email">邮箱 *</label>
+                    <input type="email" id="user-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-password">密码 *</label>
+                    <input type="password" id="user-password" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="user-role">角色 *</label>
+                    <select id="user-role" required>
+                        <option value="admin">管理员</option>
+                        <option value="employee">员工</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="user-store-limit">门店限制</label>
+                    <input type="number" id="user-store-limit" value="10" min="1" max="1000">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel">取消</button>
+                    <button type="submit" class="btn-submit">创建用户</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 加载指示器 -->
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>加载中...</p>
+    </div>
+
+    <!-- 消息提示 -->
+    <div id="toast" class="toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.1.1/crypto-js.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
